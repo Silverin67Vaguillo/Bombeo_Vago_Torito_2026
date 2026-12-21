@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Fondo gris oscuro (más claro que el negro puro) -->
+    <solid android:color="#252525" />  <!-- Antes: #202020 -->
+
+    <!-- Borde en verde oscuro (para que combine con colorVerdeEnvidia) -->
+    <stroke
+        android:width="1dp"
+        android:color="#1E8449" />  <!-- Verde oscuro, antes: #000000 -->
+
+    <!-- Esquinas ligeramente más redondeadas -->
+    <corners android:radius="10dp" />  <!-- Antes: 8dp -->
+
+    <!-- Más padding para mejor legibilidad -->
+    <padding
+        android:left="10dp"
+        android:top="10dp"
+        android:right="10dp"
+        android:bottom="10dp" />  <!-- Antes: 8dp -->
+</shape>

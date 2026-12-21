@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/page_inicio"
+        android:icon="@drawable/icon_inicio"
+        android:title="Inicio" />
+
+    <item
+        android:id="@+id/page_cisterna"
+        android:icon="@drawable/icon_clock"
+        android:title="Hora" />
+
+    <item
+        android:id="@+id/page_tfrente"
+        android:icon="@drawable/icon_pulse"
+        android:title="pwm" />
+
+    <item
+        android:id="@+id/page_tfondo"
+        android:icon="@drawable/icon_levelsensor"
+        android:title="Sen" />
+
+    <item
+        android:id="@+id/page_ajustes"
+        android:icon="@drawable/icon_tfondo"
+        android:title="Ajusstes" />
+
+</menu>

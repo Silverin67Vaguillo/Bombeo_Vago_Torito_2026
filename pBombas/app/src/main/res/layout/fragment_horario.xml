@@ -1,0 +1,950 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Tarjeta de horarios de bombeo -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/borde_recuadro"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="15dp">
+
+            <TextView
+                android:id="@+id/tvHorariosBombeo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Horarios de bombeo"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <!-- Domingo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDomingoM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="D"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etDomingoM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etDomingoT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDomingoT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="D"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Lunes -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipLunesM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="L"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etLunesM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etLunesT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipLunesT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="L"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Martes -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMartesM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="M"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etMartesM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etMartesT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMartesT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="M"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Miércoles -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMiercolesM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="M"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etMiercolesM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etMiercolesT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMiercolesT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="M"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Jueves -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipJuevesM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="J"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etJuevesM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etJuevesT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipJuevesT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="J"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Viernes -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipViernesM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="V"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etViernesM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etViernesT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipViernesT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="V"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Sábado -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSabadoM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="S"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etSabadoM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etSabadoT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSabadoT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="S"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- Nuevo renglón adicional -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipExtraM"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="E"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        android:visibility="invisible"
+                        app:chipStrokeWidth="1dp" />
+
+                    <EditText
+                        android:id="@+id/etSemanaM"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/edittext_moderno_grueso"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <EditText
+                        android:id="@+id/etSemanaT"
+                        android:layout_width="80dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/edittext_moderno_grueso"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:digits="0123456789:"
+                        android:focusable="false"
+                        android:gravity="center"
+                        android:hint="hh:mm"
+                        android:inputType="none"
+                        android:maxLength="5"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:textColor="@color/textoTbInactivo"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipExtraT"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="2dp"
+                        android:checkable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:padding="0dp"
+                        android:text="E"
+                        android:textAlignment="center"
+                        android:textSize="14sp"
+                        app:checkedIcon="@null"
+                        app:chipBackgroundColor="@color/chip_dia_selector"
+                        app:chipCornerRadius="16dp"
+                        app:chipEndPadding="0dp"
+                        app:chipIconSize="0dp"
+                        app:chipIconVisible="false"
+                        app:chipMinHeight="32dp"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStartPadding="0dp"
+                        app:chipStrokeColor="@color/black"
+                        android:visibility="invisible"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CardView existente -->
+
+        <!-- Nuevo CardView con borde redondeado como el de arriba -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/borde_recuadro"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Primer renglón de Chip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipOpcion1"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="Tiempo/Rango"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/control_color_transparent"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStrokeColor="@color/recuadros2"
+                    app:chipStrokeWidth="1dp" />
+
+            </LinearLayout>
+
+            <!-- Segundo renglón de Chip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSaveToEeprom"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="Salvar en EEPROM
+"                   android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/control_color_transparent"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStrokeColor="@color/recuadros2"
+                    app:chipStrokeWidth="1dp" />
+
+            </LinearLayout>
+
+            <!-- Tercer renglón de Chip (nuevo) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipNuevo"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="Nueva Opción"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/control_color_transparent"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStrokeColor="@color/chipStroke"
+                    app:chipStrokeWidth="1dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

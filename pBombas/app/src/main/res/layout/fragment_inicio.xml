@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- CARDVIEW T. FRENTE -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/borde_recuadro"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="12dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ProgressBar
+                    android:id="@+id/pbActivityTfrente"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:indeterminate="true"
+                    android:progressDrawable="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/tvTituloTfrente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center"
+                    android:text="Tinaco y bomba del frente"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/tvNuevoTfrente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:gravity="start"
+                        android:text="Varrillas:"
+                        android:textColor="@android:color/white"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:gravity="end">
+
+                        <ToggleButton
+                            android:id="@+id/tbVigAFrente"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="V"
+                            android:textOff="V"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbVigBFrente"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="V"
+                            android:textOff="V"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbBajoFrente"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="F"
+                            android:textOff="F"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbMedioFrente"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="B"
+                            android:textOff="B"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbAltoFrente"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="M"
+                            android:textOff="M"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbFlujoFrente"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="A"
+                            android:textOff="A"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <ProgressBar
+                        android:id="@+id/pbNivelTfrente"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:progressDrawable="@drawable/horizontal_progress_bar" />
+
+                    <TextView
+                        android:id="@+id/tvNivelFrente"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="0%"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </FrameLayout>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAutoManBombaTfrente"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="Auto/Man"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/control_color_transparent"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStrokeColor="@color/chipStroke"
+                    app:chipStrokeWidth="1dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipStopBombaTfrente"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:text="Paro"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        app:chipBackgroundColor="@color/control_color_transparent"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStrokeColor="@color/chipStroke"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipRunBombaTfrente"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Arranque"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        app:chipBackgroundColor="@color/control_color_transparent"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStrokeColor="@color/chipStroke"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- CARDVIEW T. FONDO -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/borde_recuadro"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="12dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ProgressBar
+                    android:id="@+id/pbActivityTfondo"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:indeterminate="true"
+                    android:progressDrawable="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/tvTituloTfondo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center"
+                    android:text="Tinaco y bomba del fondo"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/tvNuevoTfondo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:gravity="start"
+                        android:text="Varillas:"
+                        android:textColor="@android:color/white"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:gravity="end">
+
+                        <ToggleButton
+                            android:id="@+id/tbVigAFondo"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="V"
+                            android:textOff="V"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbVigBFondo"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="V"
+                            android:textOff="V"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbBajoFondo"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="F"
+                            android:textOff="F"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbMedioFondo"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="B"
+                            android:textOff="B"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbAltoFondo"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="M"
+                            android:textOff="M"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbFlujoFondo"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="A"
+                            android:textOff="A"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <ProgressBar
+                        android:id="@+id/pbNivelTfondo"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:progressDrawable="@drawable/horizontal_progress_bar" />
+
+                    <TextView
+                        android:id="@+id/tvNivelFondo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="0%"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </FrameLayout>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAutoManBombaTfondo"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="Auto/Man"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/control_color_transparent"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStrokeColor="@color/chipStroke"
+                    app:chipStrokeWidth="1dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipStopBombaTfondo"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:text="Paro"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        app:chipBackgroundColor="@color/control_color_transparent"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStrokeColor="@color/chipStroke"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipRunBombaTfondo"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Arranque"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        app:chipBackgroundColor="@color/control_color_transparent"
+                        app:chipMinTouchTargetSize="0dp"
+                        app:chipStrokeColor="@color/chipStroke"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- CARDVIEW CISTERNA -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@android:color/transparent"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/borde_recuadro"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="12dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ProgressBar
+                    android:id="@+id/pbActivityCisterna"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:indeterminate="true"
+                    android:progressDrawable="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/tvTituloCisterna"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center"
+                    android:text="Cisterna y bomba del succion"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/tvNuevoCisterna"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:gravity="start"
+                        android:text="Varillas:"
+                        android:textColor="@android:color/white"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:gravity="end">
+
+                        <ToggleButton
+                            android:id="@+id/tbVigCCisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:background="@color/monitor_color"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:textColor="@android:color/black"
+                            android:textOff="s"
+                            android:textOn="S" />
+
+                        <ToggleButton
+                            android:id="@+id/tbVigACisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="V"
+                            android:textOff="V"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbVigBCisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:textOn="V"
+                            android:textOff="V"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textColor="@android:color/black"
+                            android:background="@color/monitor_color"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:layout_marginStart="8dp"/>
+
+                        <ToggleButton
+                            android:id="@+id/tbBajoCisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@color/monitor_color"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:textColor="@android:color/black"
+                            android:textOff="b"
+                            android:textOn="B" />
+
+                        <ToggleButton
+                            android:id="@+id/tbMedioCisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@color/monitor_color"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:textColor="@android:color/black"
+                            android:textOff="m"
+                            android:textOn="M" />
+
+                        <ToggleButton
+                            android:id="@+id/tbAltoCisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@color/monitor_color"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:textColor="@android:color/black"
+                            android:textOff="a"
+                            android:textOn="A" />
+
+                        <ToggleButton
+                            android:id="@+id/tbFlujoCisterna"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@color/monitor_color"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:textColor="@android:color/black"
+                            android:textOff="f"
+                            android:textOn="F" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <ProgressBar
+                        android:id="@+id/pbNivelCisterna"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:progressDrawable="@drawable/horizontal_progress_bar" />
+
+                    <TextView
+                        android:id="@+id/tvNivelCisterna"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="0%"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </FrameLayout>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAutoManBombaSuccion"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="Auto/Man"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/control_color_transparent"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStrokeColor="@color/chipStroke"
+                    app:chipStrokeWidth="1dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipStopBombaSuccion"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:text="Paro"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            app:chipBackgroundColor="@color/control_color_transparent"
+                            app:chipMinTouchTargetSize="0dp"
+                            app:chipStrokeColor="@color/chipStroke"
+                            app:chipStrokeWidth="1dp" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipRunBombaSuccion"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:text="Arranque"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            app:chipBackgroundColor="@color/control_color_transparent"
+                            app:chipMinTouchTargetSize="0dp"
+                            app:chipStrokeColor="@color/chipStroke"
+                            app:chipStrokeWidth="1dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_horizontal"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipElectrovalvula"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="E-válvula"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            app:chipBackgroundColor="@color/control_color_transparent"
+                            app:chipMinTouchTargetSize="0dp"
+                            app:chipStrokeColor="@color/chipStroke"
+                            app:chipStrokeWidth="1dp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</ScrollView>

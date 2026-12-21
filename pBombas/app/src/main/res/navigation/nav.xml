@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/page_inicio"
+    android:id="@+id/nav">
+
+    <fragment
+        android:id="@+id/page_inicio"
+        android:name="com.example.pbombas.InicioFragment"
+        tools:layout="@layout/fragment_inicio"/>
+
+    <fragment
+        android:id="@+id/page_cisterna"
+        android:name="com.example.pbombas.HorarioFragment"
+        tools:layout="@layout/fragment_horario"/>
+
+    <fragment
+        android:id="@+id/page_tfrente"
+        android:name="com.example.pbombas.PwmsFragment"
+        tools:layout="@layout/fragment_pwms"/>
+
+    <fragment
+        android:id="@+id/page_tfondo"
+        android:name="com.example.pbombas.SensoresFragment"
+        tools:layout="@layout/fragment_sensores"/>
+
+    <fragment
+        android:id="@+id/page_ajustes"
+        android:name="com.example.pbombas.NivelesFragment"
+        tools:layout="@layout/fragment_niveles"/>
+
+</navigation>

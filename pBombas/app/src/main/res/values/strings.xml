@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">pBombas</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="EtiquetaCisterna">Cisterna</string>
+    <string name="EtiquetaTFrente">Tinacos frente</string>
+    <string name="EtiquetaTFondo">Tinacos fondo</string>
+    <string name="EtiquetaFlujoFrente">Detector de flujo:</string>
+    <string name="EtiquetaNivelAltoFrente">"Detector de nivel alto: "</string>
+    <string name="EtiquetaNivelMedioFrente">"Detector de nivel medio: "</string>
+    <string name="EtiquetaNivelBajoFrente">"Detector de nivel bajo: "</string>
+    <string name="EtiquetaSobrecargaOLFrente">Sobrecarga (OL):</string>
+    <string name="EtiquetaFlujoFondo">Detector de flujo:</string>
+    <string name="EtiquetaNivelAltoFondo">"Detector de nivel alto: "</string>
+    <string name="EtiquetaNivelMedioFondo">"Detector de nivel medio: "</string>
+    <string name="EtiquetaNivelBajoFondo">"Detector de nivel bajo: "</string>
+
+    <string name="modo_rango">Modo: Rango</string>
+    <string name="modo_tiempo">Modo: Tiempo</string>
+
+    <string name="configuracion_titulo">Configuración</string>
+
+    <string name="search_icon_description">Icono de búsqueda</string>
+    <string name="settings_icon_description">Icono de configuración</string>
+    <string name="profile_icon_description">Icono de perfil</string>
+
+
+        <string name="ble_icon_connected">BLE Connected</string>
+        <string name="ble_icon_disconnected">BLE Disconnected</string>
+        <string name="ble_icon_waiting">BLE Waiting</string>
+
+</resources>

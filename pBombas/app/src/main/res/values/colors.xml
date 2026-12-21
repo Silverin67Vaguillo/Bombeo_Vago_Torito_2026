@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorCasiNegro">#000014</color>
+
+    <color name="colorKaspersky">#1E856F</color>
+    <color name="switch_thumb_on">#3DDC84</color>
+    <color name="switch_track_on">#8BC34A</color>
+    <color name="switch_thumb_off">#F5F5F5</color>
+    <color name="switch_track_off">#BDBDBD</color>
+
+    <!-- Colores para los estados del sensor -->
+    <color name="color_presion">#FF9800</color>
+    <color name="color_sonico">#4CAF50</color>
+    <color name="color_detectado">#4CAF50</color>
+    <color name="color_no_detectado">#FF0000</color>
+
+    <!-- Colores para calibración -->
+    <color name="color_calibrar">#2196F3</color>
+    <color name="color_calibrado">#8BC34A</color>
+    <color name="color_no_calibrado">#FF5722</color>
+
+    <color name="defaultChipColor">#BDBDBD</color>
+
+    <color name="chip_default_background">#E0E0E0</color>
+    <color name="chip_selected_background">#4CAF50</color>
+    <color name="chip_default_text">#000000</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+
+    <color name="color_gris_claro">#FFFFFF</color>
+
+        <color name="ble_connected">#4CAF50</color> <!-- Verde para conectado -->
+        <color name="ble_disconnected">#F44336</color> <!-- Rojo para desconectado o error -->
+        <color name="ble_waiting">#F37C21</color> <!-- Azul para en progreso -->
+
+    <color name="red_bar">#FF0000</color>
+
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryVariant">#3700B3</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorSecondary">#03DAC6</color>
+    <color name="colorSecondaryVariant">#018786</color>
+    <color name="colorOnSecondary">#000000</color>
+    <color name="colorError">#B00020</color>
+    <color name="colorOnError">#FFFFFF</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnSurface">#000000</color>
+    <color name="colorBackground">#FFFFFF</color>
+    <color name="colorOnBackground">#000000</color>
+
+    <!-- NUEVOS COLORES para modos de autenticación del BottomNavigationView -->
+
+    <!-- Modo Monitor: Gris neutro para indicar solo lectura -->
+    <color name="monitor_color">#6C757D</color>
+    <color name="monitor_text_color">#6C757D</color>
+
+    <!-- Modo Control: Amarillo/Ámbar para indicar acceso limitado -->
+    <color name="control_color">#FFC107</color>
+    <color name="control_text_color">#F57C00</color>
+
+    <!-- Modo Ajuste: Verde para indicar acceso completo -->
+    <color name="ajuste_color">#28A745</color>
+    <color name="ajuste_text_color">#1E7E34</color>
+
+    <!-- Colores alternativos más vibrantes (opcional) -->
+    <color name="monitor_color_alt">#8E9AAF</color>
+    <color name="control_color_alt">#FF9500</color>
+    <color name="ajuste_color_alt">#34C759</color>
+
+    <!-- Colores para estados seleccionados/no seleccionados más detallados -->
+    <color name="monitor_selected">#495057</color>
+    <color name="monitor_unselected">#ADB5BD</color>
+
+    <color name="control_selected">#F57C00</color>
+    <color name="control_unselected">#FFE0B2</color>
+
+    <color name="ajuste_selected">#1B5E20</color>
+    <color name="ajuste_unselected">#A5D6A7</color>
+
+    <color name="verdeDetectado">#4CAF50</color>
+    <color name="rojoNoDetectado">#F44336</color>
+
+    <color name="control_color_transparent_50">#80FFC107</color>
+    <color name="control_color_transparent_25">#40FFC107</color>
+    <color name="control_color_transparent_75">#BFFFC107</color>
+    <color name="control_color_transparent">#00FFC107</color>
+
+    <color name="control_color_oscuro">#00383737</color>
+
+    <color name="blue">#FF2196F3</color>  <!-- Azul Material Design -->
+    <color name="chipStroke">#1E856F</color> <!-- Borde de los chips -->
+    <color name="colorVarillaActiva">#1E856F</color> <!-- Borde de los chips -->
+    <color name="fondoTbInactivo">#413B3B</color>
+    <color name="textoTbInactivo">#CDC5C5</color>
+
+    <color name="chipDiaActivado">#1E856F</color>
+    <color name="color_seleccionado">#1E856F</color> <!-- Color cuando está seleccionado -->
+
+    <!-- Colores para chips habilitados -->
+    <color name="chip_enabled_background">#FF6200EE</color> <!-- Color de fondo cuando está habilitado -->
+    <color name="chip_enabled_text">#FFFFFFFF</color> <!-- Color de texto cuando está habilitado -->
+    <color name="chip_enabled_stroke">#FF000000</color> <!-- Color del borde cuando está habilitado -->
+
+    <!-- Colores para chips deshabilitados -->
+    <color name="chip_disabled_background">#FFCCCCCC</color> <!-- Color de fondo cuando está deshabilitado -->
+    <color name="chip_disabled_text">#FF666666</color> <!-- Color de texto cuando está deshabilitado -->
+    <color name="chip_disabled_stroke">#FF999999</color> <!-- Color del borde cuando está deshabilitado -->
+
+
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+
+    <color name="chip_pending_background">#FFC107</color>
+    <color name="chip_stroke_enabled">#4CAF50</color>
+    <color name="chip_stroke_disabled">#9E9E9E</color>
+
+
+    <color name="rojo_rbv">#F44336</color>
+    <color name="recuadros">#014867</color>
+    <color name="recuadros2">#0A618E</color>
+    <color name="recuadros3">#0C7EB9</color>
+
+</resources>
+
+
