@@ -192,6 +192,16 @@ static rF24Ack rF24AckRx[5];
 [4]  N4 p0
 */
 
+//=== IDs fijos de los paquetes (iguales en el esclavo) ===//
+const uint16_t IDS[NUM_PACKS] = {0x0100, 0x0101, 0x0200, 0x0300, 0x0400};
+
+int indiceDeId(uint16_t id) {
+  for (int i = 0; i < NUM_PACKS; i++) {
+    if (IDS[i] == id) return i;
+  }
+  return -1;
+}
+
 //=== Handles para tasks
 //=== Declaración global (usando 'static' si todo está en el mismo archivo para encapsulamiento)
 static TaskHandle_t TaskModbusHandle = NULL;
@@ -349,10 +359,10 @@ ModbusRTUMaster modbus(Serial2, dePin);
 RF24 radio(CE_PIN, CSN_PIN);
 
 //=== Prototipos de Funciones
-void TaskBlinkLEDs(void *pvParameters);
-uint32_t calculateCRC32(const uint8_t *data, size_t length);
+void TaskBlinkLEDs(void* pvParameters);
+uint32_t calculateCRC32(const uint8_t* data, size_t length);
 
-void TaskRF24(void *pvParameters);
+void TaskRF24(void* pvParameters);
 
 //=== Estado de comunicación de nodos ===//
 bool commStatus[4] = {false, false, false, false};
@@ -384,25 +394,13 @@ void Copia_Rf_Mb_Protegida(uint8_t k) {
 
     */
 
-    switch (rF24AckRx[k].packetId) {
-      case 0x0100:
-        index = 0;
-        break;
-      case 0x0101:
-        index = 1;
-        break;
-      case 0x0200:
-        index = 2;
-        break;
-      case 0x0300:
-        index = 3;
-        break;
-      case 0x0400:
-        index = 4;
-        break;
-      default:
-        index = 0;
+    // El indice sale del ID; si todavia no hay ACK valido, no se copia nada
+    int idx = indiceDeId(rF24AckRx[k].packetId);
+    if (idx < 0) {
+      xSemaphoreGive(Mutex_Rf_to_Mb[k]);
+      return;
     }
+    index = idx;
 
     // 1. Copia del packetId
     mBusOutTx[index].packetId = rF24AckRx[k].packetId;
@@ -429,7 +427,7 @@ void Copia_Mb_Rf_Protegida(int index) {
     // El mutex a tomar y liberar es Mutex_Mb_to_Rf, no Mutex_Rf_to_Mb
     if (xSemaphoreTake(Mutex_Mb_to_Rf[index], portMAX_DELAY) == pdTRUE) {
       // Sección crítica: Copia segura de mBusInRx a rF24OutTx
-      rF24OutTx[index].packetId = mBusInRx[index].packetId;
+      rF24OutTx[index].packetId = IDS[index];  // Siempre valido, aunque falle Modbus
 
       if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
         Serial.printf("rF24OutTx[%d].packetId = 0x%04X]   mBusInRx[%d].packetId = 0x%04X\n", index,
@@ -460,7 +458,7 @@ void blinkLED(int pin, int duration_ms) {
 }
 
 // Tarea para manejar el blink de los LEDs Modbus RX y Tx
-void TaskBlinkLEDs(void *pvParameters) {
+void TaskBlinkLEDs(void* pvParameters) {
   TickType_t lastBlinkRxTime = 0;
   TickType_t lastBlinkTxTime = 0;
   TickType_t lastBlinkErrorTime = 0;
@@ -509,7 +507,7 @@ void TaskBlinkLEDs(void *pvParameters) {
 }
 
 //=== Función para calcular CRC32 ===//
-uint32_t calculateCRC32(const uint8_t *data, size_t length) {
+uint32_t calculateCRC32(const uint8_t* data, size_t length) {
   uint32_t crc = 0xFFFFFFFF;
   for (size_t i = 0; i < length; i++) {
     crc ^= data[i];
@@ -551,7 +549,7 @@ void updateCommStatusDisplay() {
 
     int yPos = 16;
     for (int i = 0; i < 4; i++) {
-      uint8_t *symbolBuffer = commStatus[i] ? symbolBuffer1_01 : symbolBuffer1_03;
+      uint8_t* symbolBuffer = commStatus[i] ? symbolBuffer1_01 : symbolBuffer1_03;
       display.drawBitmap(xPositions[i], yPos, symbolBuffer, 8, 8, SH110X_WHITE);
     }
 
@@ -594,7 +592,7 @@ void setupDisplayOLED() {
 }
 
 //=== Modbus error message ===//
-const char *getModbusErrorMessage(int code) {
+const char* getModbusErrorMessage(int code) {
   switch (code) {
     case 0:
       return "Success";
@@ -687,7 +685,7 @@ void BlinkModbusERR() {
 }
 
 //===modbus task ===//
-void TaskModbus(void *pvParameters) {
+void TaskModbus(void* pvParameters) {
   // Esperar a que Setup esté completo
   if (xSemaphoreTake(setupCompleteSemaphore, portMAX_DELAY) == pdTRUE) {
     xSemaphoreGive(setupCompleteSemaphore);  // Liberar para otras tareas
@@ -702,9 +700,9 @@ void TaskModbus(void *pvParameters) {
   static uint16_t mBusOutTxAuxiliar[LONGITUD + 1];  // Buffer estático
 
   // La comunicacion modBusRTU se realizara en este orden: N1(2 veces), N2(1 vez), N3(1 vez), N4((1 vez)
-  int numNodo[] = {1, 1, 2, 3, 4};                        // Numero de nodo objetivo
-  int initDirRead[] = {0, 13, 0, 0, 0};                   // Posicion inicial operacion modBus read
-  int initDirWrite[] = {0, 14, 0, 0, 0};                  // Posicion inicial operacion modBus write
+  int numNodo[] = {1, 1, 2, 3, 4};        // Numero de nodo objetivo
+  int initDirRead[] = {0, 13, 0, 0, 0};   // Posicion inicial operacion modBus read
+  int initDirWrite[] = {0, 14, 0, 0, 0};  // Posicion inicial operacion modBus write
   int longitud[] = {14, 14, 13, 13, 13};
   int pkId[] = {0x0100, 0x0101, 0x0200, 0x0300, 0x0400};  // Paquete ID
 
@@ -752,6 +750,12 @@ void TaskModbus(void *pvParameters) {
 
       Copia_Rf_Mb_Protegida(i);  // Copia protegida de rF24AckRx a mBusOutTx
 
+      // Sin datos validos por RF24 todavia: no escribir ceros en el nodo
+      if (mBusOutTx[i].packetId == 0) {
+        vTaskDelay(pdMS_TO_TICKS(10));
+        continue;
+      }
+
       // Copia packetId en la primera posición (dirección 0) del buffer auxiliar
       // y copia holdingRegisters en las posiciones siguientes
       mBusOutTxAuxiliar[0] = mBusOutTx[i].packetId;
@@ -795,7 +799,7 @@ void TaskModbus(void *pvParameters) {
 }
 
 //===Tarea de Comunicación RF24 (Transmisor) ===//
-void TaskRF24(void *pvParameters) {
+void TaskRF24(void* pvParameters) {
   // Esperar a que Setup esté completo
   if (xSemaphoreTake(setupCompleteSemaphore, portMAX_DELAY) == pdTRUE) {
     xSemaphoreGive(setupCompleteSemaphore);  // Liberar para otras tareas
@@ -805,7 +809,8 @@ void TaskRF24(void *pvParameters) {
     }
   }
 
-  // Inicializar RF24
+  // Inicializar SPI y RF24
+  SPI.begin(SCK_PIN, MISO_PIN, MOSI_PIN, CSN_PIN);
   if (!radio.begin()) {
     if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
       Serial.println("[RF24 Task] Error: nRF24L01+ no encontrado o inicialización fallida.");
@@ -814,8 +819,9 @@ void TaskRF24(void *pvParameters) {
     vTaskDelete(NULL);  // Eliminar esta tarea si no se puede inicializar el radio
   }
 
-  radio.setPALevel(RF24_PA_HIGH);
-  radio.setDataRate(RF24_2MBPS);
+  radio.setChannel(76);
+  radio.setPALevel(RF24_PA_LOW);  // Pruebas en mesa; subir a RF24_PA_HIGH al instalar
+  radio.setDataRate(RF24_1MBPS);  // Igual en el esclavo
   radio.openWritingPipe(pipes[0]);
   radio.openReadingPipe(1, pipes[1]);
   radio.enableDynamicPayloads();
@@ -842,7 +848,7 @@ void TaskRF24(void *pvParameters) {
         Serial.printf("[RF24 Task] rF24OutTx.packetId: 0x%04X rF24OutTx.crcBasura 0x%08X\n", rF24OutTx[i].packetId,
                       rF24OutTx[i].crc);
         // Actualizar el CRC calculado
-        rF24OutTx[i].crc = calculateCRC32((const uint8_t *)&rF24OutTx[i], sizeof(rF24OutTx[i]) - sizeof(uint32_t));
+        rF24OutTx[i].crc = calculateCRC32((const uint8_t*)&rF24OutTx[i], sizeof(rF24OutTx[i]) - sizeof(uint32_t));
 
         Serial.printf("[RF24 Task] rF24OutTx.packetId: 0x%04X rF24OutTx.crcCalcul 0x%08X\n", rF24OutTx[i].packetId,
                       rF24OutTx[i].crc);
@@ -852,72 +858,45 @@ void TaskRF24(void *pvParameters) {
       }
       xSemaphoreGive(SerialMutex);
 
-      bool ackReceived = false;
+      // write() regresa true cuando el esclavo confirmo; sus datos ya estan en el radio
       if (radio.write(&rF24OutTx[i], sizeof(rF24OutTx[i]))) {
         blinkLED(RF24_TX_LED, 20);
-        if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-          Serial.println("[RF24 Task] Paquete rF24OutTx enviado exitosamente. Esperando ACK...");
-          xSemaphoreGive(SerialMutex);
-        }
-
-        radio.startListening();  // Cambiar a modo de recepción para el ACK
-        unsigned long startedWaitingForAck = millis();
-        while (!radio.available() && millis() - startedWaitingForAck < 2000) { vTaskDelay(pdMS_TO_TICKS(10)); }
 
         if (radio.available()) {
-          blinkLED(RF24_RX_LED, 20);  // Éxito: ACK válido
-          radio.read(&rF24AckRx[i], sizeof(rF24AckRx[i]));
-          if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-            Serial.println("[RF24 Task] ACK recibido!");
-            xSemaphoreGive(SerialMutex);
-          }
+          rF24Ack ack;
+          radio.read(&ack, sizeof(ack));
+          uint32_t crcCalc = calculateCRC32((const uint8_t*)&ack, sizeof(ack) - sizeof(uint32_t));
+          // El ACK corresponde al paquete anterior: se acomoda por su ID, no por i
+          int idx = indiceDeId(ack.packetId);
 
-          uint32_t calculatedAckCrc =
-              calculateCRC32((const uint8_t *)&rF24AckRx[i], sizeof(rF24AckRx[i]) - sizeof(uint32_t));
-
-          if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-            Serial.printf("[RF24 Task] ACK ID: 0x%04X, ACK CRC recibido: 0x%08X, ACK CRC calculado: 0x%08X\n",
-                          rF24AckRx[i].packetId, rF24AckRx[i].crc, calculatedAckCrc);
-            Serial.print("[RF24 Task] Datos rF24AckRx recibidos: ");
-            for (int j = 0; j < LONGITUD; j++) { Serial.printf("0x%04X ", rF24AckRx[i].ackRf24[j]); }
-            Serial.println();
-            xSemaphoreGive(SerialMutex);
-          }
-
-          if (rF24AckRx[i].crc == calculatedAckCrc) {
+          if (crcCalc == ack.crc && idx >= 0) {
+            if (xSemaphoreTake(Mutex_Rf_to_Mb[idx], portMAX_DELAY) == pdTRUE) {
+              rF24AckRx[idx] = ack;
+              xSemaphoreGive(Mutex_Rf_to_Mb[idx]);
+            }
             if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-              Serial.println("[RF24 Task] CRC del ACK VERIFICADO OK.");
+              Serial.printf("[RF24 Task] ACK OK, ID 0x%04X: ", ack.packetId);
+              for (int j = 0; j < LONGITUD; j++) { Serial.printf("0x%04X ", ack.ackRf24[j]); }
+              Serial.println();
               xSemaphoreGive(SerialMutex);
             }
-            ackReceived = true;
-
-            if (rF24AckRx[i].packetId == 0x0100 || rF24AckRx[i].packetId == 0x0101 || rF24AckRx[i].packetId == 0x0200 ||
-                rF24AckRx[i].packetId == 0x0300 || rF24AckRx[i].packetId == 0x0400)
-            // Código para ejecutar si cualquiera de las condiciones es verdadera
-            {
-              blinkLED(RF24_RX_LED, 20);
-              blinkLED(RF24_TX_LED, 20);
-
-            } else {
-              if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-                Serial.printf("[RF24 Task] Advertencia: ACK Paquete ID: 0x%04X fuera de rango, desechado.\n",
-                              rF24AckRx[i].packetId);
-                xSemaphoreGive(SerialMutex);
-              }
-              blinkLED(RF24_TX_RX_ERROR_LED, 20);
-            }
+            blinkLED(RF24_RX_LED, 20);
           } else {
             if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-              Serial.println("[RF24 Task] ERROR: CRC del ACK NO COINCIDE.");
-              // Serial.println("[RF24 Task] No se recibió ACK dentro del tiempo de espera.");
+              Serial.printf("[RF24 Task] ACK invalido, ID 0x%04X\n", ack.packetId);
               xSemaphoreGive(SerialMutex);
             }
+            blinkLED(RF24_TX_RX_ERROR_LED, 20);
+          }
+        } else {
+          if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
+            Serial.println("[RF24 Task] Entregado, sin datos de regreso");
+            xSemaphoreGive(SerialMutex);
           }
         }
-        radio.stopListening();  // Volver a modo de transmisión
       } else {
         if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-          Serial.println("[RF24 Task] Error al enviar el paquete.");
+          Serial.println("[RF24 Task] Sin respuesta del esclavo");
           xSemaphoreGive(SerialMutex);
         }
         blinkLED(RF24_TX_RX_ERROR_LED, 20);

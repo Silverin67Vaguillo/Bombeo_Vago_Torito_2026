@@ -61,6 +61,12 @@ uint8_t offSetPackBLEIn; // offSetPackBLEIn para la posición en BLE_In
 // Variable para indicar si hay datos nuevos en BLE_In
 volatile bool newDataAvailable = false;
 
+// true cuando la app ya envio un bloque completo (140 bytes o mas)
+volatile bool datosBLEValidos = false;
+
+// 1 = imprimir los buffers completos (lento, solo para depurar)
+#define DEBUG_DUMP 0
+
 // --- Definiciones Generales ---
 #define NUM_PACKS 5          // Número de paquetes de información RF24
 #define RF24_RECEIVE_SIZE 13 // Tamaño del array uint16_t en la estructura de transmisión RF24
@@ -295,6 +301,8 @@ class MyCharacteristicCallbacks : public BLECharacteristicCallbacks
     {
       memcpy(BLE_In, value.data(), value.length());
       newDataAvailable = true; // Establece el flag para indicar que hay nuevos datos
+      if (value.length() >= 140)
+        datosBLEValidos = true;
       xSemaphoreGive(xBLEInMutex);
 
       // Hacer parpadear el LED en GPIO21 para indicar recepción de datos
@@ -599,14 +607,6 @@ void setup()
   // Inicializar SPI con pines personalizados
   SPI.begin(SCK_PIN, MISO_PIN, MOSI_PIN);
 
-  // Inicializar RF24
-  if (!radio.begin())
-  {
-    Serial.println("[ERROR] No se pudo iniciar el módulo RF24");
-    while (1)
-      ;
-  }
-
   // Crear los mutexes
   xRF24DataMutex = xSemaphoreCreateMutex();
   if (xRF24DataMutex == NULL)
@@ -639,15 +639,7 @@ void setup()
       ;
   }
 
-  // Configuración avanzada del módulo RF24
-  radio.setChannel(76);
-  radio.setPayloadSize(32); // 4 + 12*2 + 4 = 32 bytes
-  radio.openReadingPipe(1, address);
-  radio.setPALevel(RF24_PA_HIGH);
-  radio.setDataRate(RF24_2MBPS);
-  radio.enableDynamicPayloads();
-  radio.enableAckPayload();
-  radio.startListening();
+  // El radio se configura una sola vez, dentro de rf24ReceiverTask
 
   // Crear las tareas en núcleos específicos para aprovechar ambos cores
   // Núcleo 0: BLE y procesamiento de datos
@@ -710,8 +702,9 @@ void rf24ReceiverTask(void *pvParameters)
   }
 
   // Configuración del módulo RF24
-  radio.setPALevel(RF24_PA_HIGH);
-  radio.setDataRate(RF24_2MBPS);
+  radio.setChannel(76);
+  radio.setPALevel(RF24_PA_LOW);      // Pruebas en mesa; subir a RF24_PA_HIGH al instalar
+  radio.setDataRate(RF24_1MBPS);      // Igual en el maestro
   radio.openReadingPipe(1, pipes[0]); // Abre el pipe de lectura 1 con la dirección pipes[0]
   radio.openWritingPipe(pipes[1]);    // Abre el pipe de escritura con la dirección pipes[1]
   radio.enableDynamicPayloads();      // Habilita payloads dinámicos (tamaño de paquete variable)
@@ -738,187 +731,62 @@ void rf24ReceiverTask(void *pvParameters)
   while (1)
   {
     // Verificar si hay datos disponibles en el módulo RF24
-    if (radio.available())
+    while (radio.available())
     {
-      // Leer los datos del radio al buffer  rF24InData
       radio.read(&rF24InData, sizeof(rF24InData));
-
-      // Calcular el CRC del paquete recibido (excluyendo el propio campo CRC)
       calculatedRxCrc = calculateCRC32((const uint8_t *)&rF24InData, sizeof(RF24In) - sizeof(uint32_t));
 
-      // Imprimir información del paquete recibido en el monitor serial
-      if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
+      uint16_t id = rF24InData.packId;
+      bool idOk = id == 0x0100 || id == 0x0101 || id == 0x0200 || id == 0x0300 || id == 0x0400;
+
+      if (!idOk || rF24InData.crc != calculatedRxCrc)
       {
-        Serial.printf("\n[rf24ReceiverTask] rF24InData.crc: 0x%08X, CRC_calculado: 0x%08X\n", rF24InData.crc, calculatedRxCrc);
-        Serial.printf("[rf24ReceiverTask] Paquete ID: 0x%04X Tamaño: %u bytes\n", rF24InData.packId, sizeof(rF24InData));
-        Serial.print(ANSI_BRIGHT_YELLOW "[rf24ReceiverTask] Datos recibidos: ");
-        for (int j = 0; j < RF24_RECEIVE_SIZE; j++)
-        {
-          Serial.printf("0x%04X ", rF24InData.datosRf24[j]);
-        }
-        Serial.println(ANSI_RESET);
-        xSemaphoreGive(xSerialMutex);
-      }
-
-      // Verificar si los CRCs del paquete coinciden
-      if (rF24InData.crc == calculatedRxCrc)
-      {
-        blinkLED(RF24_RX_LED, 20); // Indicar recepción exitosa con LED
-
-        // Validar que el packId esté dentro del rango esperado
-        if (rF24InData.packId == 0x0100 || rF24InData.packId == 0x0101 || rF24InData.packId == 0x0200 || rF24InData.packId == 0x0300 || rF24InData.packId == 0x0400)
-        {
-          rF24InPackSize = sizeof(RF24In) - sizeof(uint32_t);                 // Tamaño de los datos a copiar (sin CRC)
-          packInOffset = packRf24InOffset(rF24InData.packId, rF24InPackSize); // Calcula el offset
-
-          // memcpy(*destino, *fuente, tamaño)
-          if (memcpy(&RF24_In[packInOffset], &rF24InData, rF24InPackSize))
-          {
-            switch (rF24InData.packId)
-            {
-            case 0x0100:
-              rF24PackCopy[0] = true;
-              break;
-            case 0x0101:
-              rF24PackCopy[1] = true;
-              break;
-            case 0x0200:
-              rF24PackCopy[2] = true;
-              break;
-            case 0x0300:
-              rF24PackCopy[3] = true;
-              break;
-            case 0x0400:
-              rF24PackCopy[4] = true;
-              break;
-            default:
-              break;
-            }
-
-            countCopy++;
-            if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
-            {
-              Serial.printf("[rf24ReceiverTask] memcpy exitoso  packId: 0x%04X,  %d/5 \n", rF24InData.packId, countCopy);
-              xSemaphoreGive(xSerialMutex);
-            }
-          }
-          else
-          {
-            if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
-            {
-              Serial.printf("[rf24ReceiverTask] Error: memcpy fallido para packId: 0x%04X\n", rF24InData.packId);
-              xSemaphoreGive(xSerialMutex);
-            }
-          }
-
-          if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
-          {
-            Serial.printf("[rf24ReceiverTask] rF24PackCopy[0]:%s rF24PackCopy[1]:%s rF24PackCopy[2]:%s rF24PackCopy[3]:%s rF24PackCopy[4]:%s \n",
-                          rF24PackCopy[0] ? "t" : "f",
-                          rF24PackCopy[1] ? "t" : "f",
-                          rF24PackCopy[2] ? "t" : "f",
-                          rF24PackCopy[3] ? "t" : "f",
-                          rF24PackCopy[4] ? "t" : "f");
-            xSemaphoreGive(xSerialMutex);
-          }
-
-          countCopyAux = countCopy - 1; // Guardar el valor actual de countCopy
-          // Si todos los paquetes han sido recibidos, mostrar el contenido completo de BLEOut en el monitor serial
-          // y reiniciar el contador de copias
-
-          if (rF24PackCopy[0] == true && rF24PackCopy[1] == true && rF24PackCopy[2] == true && rF24PackCopy[3] == true && rF24PackCopy[4] == true)
-          {
-            memcpy(BLE_Out, RF24_In, sizeof(BLE_Out)); // Copiar los datos recibidos a BLE_Out
-            mostrarEnMonitorBin(RF24_In, sizeof(RF24_In), "RF24_In");
-            mostrarEnMonitorHex(BLE_Out, sizeof(BLE_Out), "BLE_Out");
-            countCopy = 0;           // Reiniciar contador
-            rF24PackCopy[0] = false; // Reiniciar flags de copia
-            rF24PackCopy[1] = false;
-            rF24PackCopy[2] = false;
-            rF24PackCopy[3] = false;
-            rF24PackCopy[4] = false;
-          }
-        }
-      }
-      else // CRC NO COINCIDE (paquete corrupto)
-      {
-        blinkLED(RF24_TX_RX_ERROR_LED, 20); // Indicar error con LED
+        digitalWrite(RF24_TX_RX_ERROR_LED, !digitalRead(RF24_TX_RX_ERROR_LED));
         if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
         {
-          Serial.printf("[rf24ReceiverTask] Error: CRC del paquete NO COINCIDE. Descartando datos.\n");
+          Serial.printf("[RF24] Paquete descartado. ID: 0x%04X\n", id);
           xSemaphoreGive(xSerialMutex);
         }
+        continue;
       }
 
-      // Preparar el rf24ACK Payload
-      rF24AckPackSize = sizeof(rF24AckData.packId) + sizeof(rF24AckData.ackRf24); // Tamaño del ACK Payload (2 bytes packId + 26 bytes ackRf24)
-      offSetPackBLEIn = packRf24AckOffset(rF24InData.packId, rF24AckPackSize);    // Calcula el offset para BLE_In
-
-      // Proteger el acceso a BLE_In con un mutex
-      if (xSemaphoreTake(xBLEInMutex, pdMS_TO_TICKS(100)) == pdTRUE)
+      // 1) PRIMERO cargar el ACK (viajara con el siguiente paquete del maestro)
+      if (datosBLEValidos && xSemaphoreTake(xBLEInMutex, pdMS_TO_TICKS(5)) == pdTRUE)
       {
-        memcpy(&rF24AckData, &BLE_In[offSetPackBLEIn], rF24AckPackSize);
-        // rF24AckData.packId = rF24InData.packId; // Asignar el  Rf24Ack,packId Igual al de entrada rF24InData.packId
+        // Cada bloque de BLE_In: 2 bytes de ID + 26 bytes de datos
+        int off = packRf24AckOffset(id, 28);
+        rF24AckData.packId = id;
+        memcpy(rF24AckData.ackRf24, &BLE_In[off + 2], sizeof(rF24AckData.ackRf24));
         xSemaphoreGive(xBLEInMutex);
 
-        // --- NUEVA SECCIÓN DE IMPRESIÓN PARA DEPURACIÓN ---
-        if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
-        {
-          Serial.println("\n--- COMPARACIÓN DE BUFFERS (BLE_In vs rF24AckData) ---");
-          Serial.printf("Copiando %d bytes desde BLE_In[%d] a rF24AckData\n", rF24AckPackSize, offSetPackBLEIn);
-          Serial.println("---------------------------------------------------------------------------------------------------");
-          Serial.printf("[rf24ReceiverTask] --Paquete ID--: 0x%04X\n", rF24AckData.packId);
-          // Imprimir la sección de BLE_In
-          Serial.printf("BLE_In  (Rango %d a %d): ", offSetPackBLEIn, offSetPackBLEIn + rF24AckPackSize - 1);
-          for (size_t i = 0; i < rF24AckPackSize; i++)
-          {
-            Serial.printf("0x%02X ", BLE_In[offSetPackBLEIn + i]);
-          }
-          Serial.println();
-
-          // Imprimir el contenido de rF24AckData para comparación
-          Serial.printf("rF24AckData  (total %d bytes): ", sizeof(rF24AckData));
-          Serial.printf("0x%04X ", rF24AckData.packId);
-          for (int j = 0; j < RF24_ACK_SIZE; j++)
-          {
-            Serial.printf("0x%04X ", rF24AckData.ackRf24[j]);
-          }
-          Serial.printf("0x%08X ", rF24AckData.crc);
-          Serial.println();
-          Serial.println("---------------------------------------------------------------------------------------------------");
-
-          xSemaphoreGive(xSerialMutex);
-        }
-      }
-      else
-      {
-        // Si no se pudo adquirir el mutex, se sigue el plan de contingencia
-        memset(&rF24AckData, 0, sizeof(rF24AckData));
-        if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
-        {
-          Serial.println("[rf24ReceiverTask] Advertencia: no se pudo adquirir el mutex de BLE_In. ACK vacío.");
-          xSemaphoreGive(xSerialMutex);
-        }
+        rF24AckData.crc = calculateCRC32((const uint8_t *)&rF24AckData, sizeof(RF24Ack) - sizeof(uint32_t));
+        radio.writeAckPayload(1, &rF24AckData, sizeof(rF24AckData));
       }
 
-      // Calcular CRC para el ACK Payload
-      rF24AckData.crc = calculateCRC32((const uint8_t *)&rF24AckData, sizeof(RF24Ack) - sizeof(uint32_t));
+      // 2) Despues guardar los datos recibidos
+      digitalWrite(RF24_RX_LED, !digitalRead(RF24_RX_LED));
+      rF24InPackSize = sizeof(RF24In) - sizeof(uint32_t);
+      packInOffset = packRf24InOffset(id, rF24InPackSize);
+      memcpy(&RF24_In[packInOffset], &rF24InData, rF24InPackSize);
+      rF24PackCopy[packInOffset / rF24InPackSize] = true;
 
       if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
       {
-        Serial.printf("[RF24 Receiver Task] Preparando ACK final para paquete ID:0x%04X. ACK CRC: 0x%08X\n", rF24AckData.packId, rF24AckData.crc);
+        Serial.printf("[RF24] Recibido ID 0x%04X\n", id);
         xSemaphoreGive(xSerialMutex);
       }
 
-      // Enviar el ACK Payload
-      radio.writeAckPayload(1, &rF24AckData, sizeof(rF24AckData));
-      if (xSemaphoreTake(xSerialMutex, portMAX_DELAY) == pdTRUE)
+      // 3) Con los 5 paquetes completos, actualizar BLE_Out
+      if (rF24PackCopy[0] && rF24PackCopy[1] && rF24PackCopy[2] && rF24PackCopy[3] && rF24PackCopy[4])
       {
-        Serial.printf("[RF24 Receiver Task] ACK enviado para el paquete ID: 0x%04X\n", rF24AckData.packId);
-        xSemaphoreGive(xSerialMutex);
+        memcpy(BLE_Out, RF24_In, sizeof(BLE_Out));
+        memset(rF24PackCopy, 0, sizeof(rF24PackCopy));
+#if DEBUG_DUMP
+        mostrarEnMonitorHex(BLE_Out, sizeof(BLE_Out), "BLE_Out");
+#endif
       }
     }
-    vTaskDelay(pdMS_TO_TICKS(10));
+    vTaskDelay(pdMS_TO_TICKS(2));
   }
 }
 
