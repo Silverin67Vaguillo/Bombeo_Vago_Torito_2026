@@ -721,8 +721,9 @@ void TaskModbus(void* pvParameters) {
       if (mBReadCode == 0) {
         mBusInRx[i].packetId = pkId[i];  // Asignar el packetId correspondiente
         if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
-          Serial.printf("[TaskModbus][Nodo %d] [pKId: 0x%04X] ✔     readInputRegisters: \n", numNodo[i],
+          Serial.printf(ANSI_BRIGHT_GREEN "[TaskModbus][Nodo %d] [pKId: 0x%04X] ✔  readInputRegisters: \n", numNodo[i],
                         mBusInRx[i].packetId);
+          Serial.print(ANSI_RESET);
           Serial.print("[TaskModbus] Datos Read: ");
           for (int j = 0; j < LONGITUD; j++) { Serial.printf("0x%04X ", mBusInRx[i].inputRegisters[j]); }
           Serial.println();
@@ -733,9 +734,9 @@ void TaskModbus(void* pvParameters) {
       } else {
         if (xSemaphoreTake(SerialMutex, portMAX_DELAY) == pdTRUE) {
           Serial.printf(ANSI_BRIGHT_CYAN
-                        "[TaskModbus][Nodo %d] [pKId: 0x%04X] ✖ readInputRegisters - Error Code: %d (%s)\n",
+                        "[TaskModbus][Nodo %d] [pKId: 0x%04X] ✖  readInputRegisters - Error Code: %d (%s)\n",
                         numNodo[i], pkId[i], mBReadCode, getModbusErrorMessage(mBReadCode));
-          Serial.println(ANSI_RESET);
+          Serial.print(ANSI_RESET);
           xSemaphoreGive(SerialMutex);
         }
 
